@@ -1,16 +1,24 @@
-# Yazilim yol haritasi (is paketleri)
+# Yazılım yol haritası
 
-- [x] 1. Depo + paket iskeleti
-- [x] 2. Gorev semasi + kural motoru
-- [x] 4a. Bicerdover rota uretimi (MAVSDK yurutme henuz yok)
-- [ ] 1b. SITL + Gazebo + MAVSDK ortami
-- [ ] 3. LLM katmani (Ollama, structured output, yeniden uretim, soru sorma)
-- [ ] 4b. Plan -> waypoint -> SITL yurutme + onizleme
-- [ ] 5. RDD2022 veri hatti
-- [ ] 6. Yol hasari (YOLO) + yol segmentasyonu + catlak modelleri
-- [ ] 7. Piksel -> GPS, Kalman + Hungarian
-- [ ] 8. Yol cikarimi, 10 m kesim, PCI benzeri skor
-- [ ] 9. Dashboard + AI ozet raporu
-- [ ] 10. OpenDroneMap/COLMAP hatti
-- [ ] 11. TensorRT, Pi tarafi, chrony (donanim gelince)
-- [ ] 12. Swarm: bolustirme, yeniden atama, ORCA, 3 IHA SITL
+## Tamamlanan (birim testli)
+- [x] Depo, paket iskeleti, `pip install -e .`
+- [x] Görev şeması + kural motoru
+- [x] Biçerdöver rota + süre tahmini
+- [x] LLM katmanı (Ollama arka ucu, şema doğrulama, yeniden üretim, eksik bilgi sorusu) — *gerçek Ollama ile denenmedi*
+- [x] Pipeline + CLI, QGC `.plan` çıktısı
+- [x] Piksel → GPS, Kalman + Hungarian tekilleştirme
+- [x] Yol kesimleme, PCI-benzeri skor, GeoJSON, temel dashboard
+- [x] RDD2022 → YOLO dönüştürücü
+- [x] Sürü: alan bölme, kesim dağıtımı, yeniden atama, irtifa katmanları
+
+## Sıradaki (öncelik sırasıyla)
+1. [ ] Gerçek Ollama ile LLM katmanını dene; 10–20 komutluk Türkçe değerlendirme seti (doğru plan / tehlikeli komut yakalama / doğru soru oranı)
+2. [ ] SITL + Gazebo kur (`docs/SITL.md`), `executor.py`'yi çalıştır, planlanan/gerçekleşen rota sapmasını ölç
+3. [ ] RDD2022 indir, YOLO eğit (GPU), mAP raporla; yol segmentasyon modeli (U-Net/SegFormer)
+4. [ ] Yol maskesi → iskeletleştirme → merkez çizgisi → yol takip rotası
+5. [ ] Skor ağırlıklarını elle etiketli örneklerle kalibre et
+6. [ ] ORCA hız düzeltmesi (3 İHA SITL)
+7. [ ] PostGIS + canlı dashboard (WebSocket), AI özet raporu (LLM)
+8. [ ] OpenDroneMap/COLMAP hattı (açık örnek veriyle)
+9. [ ] Donanım gelince: TensorRT, Pi Zero 2 W (GStreamer, mavlink-router, chrony), WiFi menzil testi
+10. [ ] Rapor bölümleri: Literatür (2), Bulgular (4), Gelecek Çalışmalar (6)
