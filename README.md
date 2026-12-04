@@ -16,6 +16,34 @@ Ankara Üniversitesi Mühendislik Fakültesi · Yazılım Mühendisliği · Biti
 
 İki proje **aynı yazılım çekirdeğini** kullanır; fark uçan platformların sayısıdır.
 
+<!-- STATUS:START -->
+## ⚠️ Gerçek durum (erken aşama)
+
+**Genel ilerleme: ≈ %18** (ağırlıklı tahmin). **Gerçek ortamda doğrulanmış (Ollama / SITL / gerçek veri / donanım) madde sayısı: 0.**
+
+Bu depoda şu an **yalnızca PC'de çalışan, birim testli yazılım çekirdeği** var. Uçuş yok, model eğitimi yok, donanım entegrasyonu yok.
+Tablo bilerek temkinlidir: ✅ yalnızca *tamamlanıp doğrulanmış* işleri gösterir; bunlar da saf yazılım mantığı olup birim testle doğrulanmıştır (gerçek uçuş/donanım/model değil).
+
+✅ tamamlandı: **9** · 🟡 yazıldı ama gerçek ortamda doğrulanmadı: **9** · ⬜ yapılmadı: **54** (toplam 72 madde)
+
+| İş paketi | Ağırlık | İlerleme | |
+|---|---:|---:|---|
+| Doğal dil görev planlama | %8 | %50 | `█████░░░░░` |
+| Rota ve uçuş yürütme | %10 | %29 | `███░░░░░░░` |
+| Piksel → GPS ve işaretle-incele | %7 | %17 | `██░░░░░░░░` |
+| Canlı tespit + tekilleştirme | %10 | %12 | `█░░░░░░░░░` |
+| Otonom yol kalitesi kontrolü | %14 | %22 | `██░░░░░░░░` |
+| 3B harita + yapı denetimi | %10 | %0 | `░░░░░░░░░░` |
+| Dashboard + veri | %6 | %8 | `█░░░░░░░░░` |
+| Donanım entegrasyonu | %15 | %0 | `░░░░░░░░░░` |
+| Sürü (yalnızca Proje B) | %8 | %25 | `██░░░░░░░░` |
+| Test ve doğrulama | %7 | %20 | `██░░░░░░░░` |
+| Rapor (ekip tarafından yazılıyor) | %5 | %30 | `███░░░░░░░` |
+
+Madde madde liste, notlar ve puanlama kuralı: [`docs/STATUS.md`](docs/STATUS.md). Yüzdeler `tools/status.py` ile üretilir; ağırlıklar tahmini emek payıdır ve ekip tarafından değiştirilebilir.
+
+<!-- STATUS:END -->
+
 ## Temel mimari karar: yapay zekâ yerde, İHA hafif
 
 Jetson İHA'ya takılmaz, yer istasyonunda durur. İHA'lar hafif kalır (uçuş ≈ 12–18 dk, tahmini); görüntü ve telemetri yere akar,
@@ -36,7 +64,7 @@ flowchart LR
   LLM -- "waypoint listesi (MAVSDK)" --> FC
 ```
 
-## Özellikler
+## Hedeflenen özellikler (hangisi ne kadar hazır: yukarıdaki durum tablosu)
 
 1. **Doğal dil görev planlama** — Komut JSON şemasına çevrilir; eksik bilgide varsayım yapılmaz, soru sorulur.
 2. **Kural motoru ("varsayılan reddet")** — İrtifa, hız, rüzgâr, batarya, geofence, yasak bölge; LLM çıktısına doğrudan güvenilmez.
@@ -46,34 +74,6 @@ flowchart LR
 6. **3B haritalama ve yapı denetimi** — Fotogrametri, çatlak segmentasyonu, 3B model üzerinde işaretleme.
 7. **Otonom yol kalitesi kontrolü** — Yolları kendisi bulur, 10 m'lik kesimleri 0–100 skorlar; 4 sınıf: iyi / orta / onarım önerilir / acil onarım.
 8. **Sürü (yalnızca B)** — Alan bölüştürme, yeniden atama, irtifa katmanlı merkezi çarpışma önleme.
-
-## Proje durumu
-
-Gerçek donanım henüz yok; yazılım simülasyon/PC üzerinde geliştiriliyor. Aşağıdaki "Test" sütunu **otomatik birim testiyle** doğrulanmış olmayı belirtir,
-gerçek uçuşta doğrulanmış anlamına **gelmez**.
-
-| Modül | Konum | Durum | Test |
-|---|---|---|---|
-| Görev şeması + eksik bilgi soruları | `skymind/schema.py` | ✅ | ✅ |
-| Kural motoru | `skymind/rules/` | ✅ | ✅ |
-| Biçerdöver rota + süre tahmini | `skymind/planner/` | ✅ | ✅ |
-| LLM katmanı (şema doğrulama, yeniden üretim) | `skymind/llm/` | ✅ Ollama ile **denenmedi** | ✅ (sahte arka uçla) |
-| Uçtan uca hat (komut → plan → kural) + CLI | `skymind/pipeline.py`, `cli.py` | ✅ | ✅ |
-| QGC `.plan` / MAVLink görev çıktısı | `skymind/mission/export.py` | ✅ | ✅ |
-| MAVSDK yükleyici | `skymind/mission/executor.py` | ⚠️ yazıldı, SITL'de **çalıştırılmadı** | ❌ |
-| Piksel → GPS | `skymind/geo/projection.py` | ✅ düz zemin varsayımı | ✅ |
-| Tekilleştirme (Kalman + Hungarian) | `skymind/vision/tracker.py` | ✅ | ✅ |
-| Yol kesimleme + PCI-benzeri skor + GeoJSON | `skymind/vision/road_scoring.py` | ✅ ağırlıklar kalibre **edilmedi** | ✅ |
-| RDD2022 → YOLO dönüştürücü | `skymind/vision/rdd2022.py` | ✅ | ✅ |
-| Sürü: alan bölme, kesim dağıtımı, yeniden atama | `skymind/swarm/` | ✅ | ✅ |
-| Dashboard (Leaflet, yol katmanı) | `skymind/dashboard/static/` | ✅ temel | elle |
-| YOLO / segmentasyon **model eğitimi** | — | ⏳ GPU + veri seti gerekli | — |
-| Yol maskesi → merkez çizgisi (iskeletleştirme) | — | ⏳ | — |
-| Fotogrametri hattı (ODM/COLMAP) | — | ⏳ | — |
-| TensorRT, Pi tarafı (GStreamer, mavlink-router, chrony) | — | ⏳ donanım gerekli | — |
-| ORCA çarpışma önleme | — | ⏳ (şimdilik yalnızca irtifa katmanları) | — |
-
-Ayrıntılı iş listesi: [`docs/ROADMAP.md`](docs/ROADMAP.md) · SITL kurulumu: [`docs/SITL.md`](docs/SITL.md)
 
 ## Hızlı başlangıç
 

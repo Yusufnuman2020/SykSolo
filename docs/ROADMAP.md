@@ -1,11 +1,11 @@
 # Yazılım yol haritası
 
-## Tamamlanan (birim testli)
+## Yazıldı (birim testli; gerçek ortamda doğrulanmadı)
 - [x] Depo, paket iskeleti, `pip install -e .`
 - [x] Görev şeması + kural motoru
 - [x] Biçerdöver rota + süre tahmini
-- [x] LLM katmanı (Ollama arka ucu, şema doğrulama, yeniden üretim, eksik bilgi sorusu) — *gerçek Ollama ile denenmedi*
-- [x] Pipeline + CLI, QGC `.plan` çıktısı
+- [~] LLM katmanı (Ollama arka ucu, şema doğrulama, yeniden üretim, eksik bilgi sorusu) — *gerçek Ollama ile denenmedi*
+- [~] Pipeline + CLI, QGC `.plan` çıktısı
 - [x] Piksel → GPS, Kalman + Hungarian tekilleştirme
 - [x] Yol kesimleme, PCI-benzeri skor, GeoJSON, temel dashboard
 - [x] RDD2022 → YOLO dönüştürücü
