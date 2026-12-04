@@ -19,12 +19,12 @@ Ankara Üniversitesi Mühendislik Fakültesi · Yazılım Mühendisliği · Biti
 <!-- STATUS:START -->
 ## ⚠️ Gerçek durum (erken aşama)
 
-**Genel ilerleme: ≈ %18** (ağırlıklı tahmin). **Gerçek ortamda doğrulanmış (Ollama / SITL / gerçek veri / donanım) madde sayısı: 0.**
+**Genel ilerleme: ≈ %19** (ağırlıklı tahmin). **Gerçek ortamda doğrulanmış (Ollama / SITL / gerçek veri / donanım) madde sayısı: 0.**
 
 Bu depoda şu an **yalnızca PC'de çalışan, birim testli yazılım çekirdeği** var. Uçuş yok, model eğitimi yok, donanım entegrasyonu yok.
 Tablo bilerek temkinlidir: ✅ yalnızca *tamamlanıp doğrulanmış* işleri gösterir; bunlar da saf yazılım mantığı olup birim testle doğrulanmıştır (gerçek uçuş/donanım/model değil).
 
-✅ tamamlandı: **9** · 🟡 yazıldı ama gerçek ortamda doğrulanmadı: **9** · ⬜ yapılmadı: **54** (toplam 72 madde)
+✅ tamamlandı: **11** · 🟡 yazıldı ama gerçek ortamda doğrulanmadı: **8** · ⬜ yapılmadı: **53** (toplam 72 madde)
 
 | İş paketi | Ağırlık | İlerleme | |
 |---|---:|---:|---|
@@ -34,7 +34,7 @@ Tablo bilerek temkinlidir: ✅ yalnızca *tamamlanıp doğrulanmış* işleri g�
 | Canlı tespit + tekilleştirme | %10 | %12 | `█░░░░░░░░░` |
 | Otonom yol kalitesi kontrolü | %14 | %22 | `██░░░░░░░░` |
 | 3B harita + yapı denetimi | %10 | %0 | `░░░░░░░░░░` |
-| Dashboard + veri | %6 | %8 | `█░░░░░░░░░` |
+| Dashboard + veri | %6 | %33 | `███░░░░░░░` |
 | Donanım entegrasyonu | %15 | %0 | `░░░░░░░░░░` |
 | Sürü (yalnızca Proje B) | %8 | %25 | `██░░░░░░░░` |
 | Test ve doğrulama | %7 | %20 | `██░░░░░░░░` |

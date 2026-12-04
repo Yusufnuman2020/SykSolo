@@ -22,3 +22,8 @@
 8. [ ] OpenDroneMap/COLMAP hattı (açık örnek veriyle)
 9. [ ] Donanım gelince: TensorRT, Pi Zero 2 W (GStreamer, mavlink-router, chrony), WiFi menzil testi
 10. [ ] Rapor bölümleri: Literatür (2), Bulgular (4), Gelecek Çalışmalar (6)
+
+## Altyapı notları (geliştirme ortamı)
+- PostGIS testi: `SKYMIND_DB_URL=postgresql://kullanici:parola@localhost/skymind pytest` (yoksa atlanır)
+- Dashboard tarayıcı testi: Playwright + Chromium gerekir (yoksa atlanır)
+- ArduPilot SITL derlemesi 1 çekirdekte ~12 dk; `timeout` ile kesilirse waf önbelleği kaybolur, ayrı oturumda çalıştırın

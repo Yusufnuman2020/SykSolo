@@ -65,8 +65,8 @@ PACKAGES = [
         ("Çatlakları 3B modele işleme", "todo", ""),
     ]),
     ("Dashboard + veri", 6, [
-        ("Leaflet yol katmanı sayfası", "partial", "yazıldı, tarayıcıda hiç açılıp denenmedi"),
-        ("PostGIS veri tabanı", "todo", ""),
+        ("Leaflet yol katmanı sayfası", "done", "headless Chromium testi geçti; örnek veriyle, yerel Leaflet; OSM fayansı internet ister"),
+        ("PostGIS veri tabanı (şema, yol/tespit kaydı, mekânsal sorgu)", "done", "gerçek PostgreSQL 16 + PostGIS 3.4 ile 2 test; canlı akışa bağlı değil"),
         ("Canlı konum / tespit akışı", "todo", ""),
         ("3B model görüntüleyici (Cesium)", "todo", ""),
         ("Görev durumu paneli", "todo", ""),
@@ -93,7 +93,7 @@ PACKAGES = [
         ("Sürü metrikleri (1 vs 3 İHA kapsama süresi)", "todo", ""),
     ]),
     ("Test ve doğrulama", 7, [
-        ("Birim testleri", "done", "34 test"),
+        ("Birim testleri", "done", "39 test (PostGIS ve Chromium testleri dahil)"),
         ("CI (otomatik test çalıştırma)", "todo", ""),
         ("Metrik ölçümleri (rapor Çizelge 3.4 ve 3.9)", "todo", ""),
         ("Kademeli saha testleri", "todo", ""),

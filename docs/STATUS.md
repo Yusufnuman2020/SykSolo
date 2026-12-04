@@ -5,7 +5,7 @@ Bu dosya `python tools/status.py` ile üretilir; maddeleri `tools/status.py` iç
 **Puanlama:** ✅ tamamlandı ve doğrulandı = 1 · 🟡 kod yazıldı, gerçek ortamda doğrulanmadı = 0,5 · ⬜ yapılmadı = 0.
 *Doğrulandı* = ilgili gerçek ortamda çalıştırıldı (Ollama, SITL, gerçek veri seti, donanım) veya saf matematik/mantık modüllerinde birim testle doğrulandı.
 
-**Genel ilerleme: ≈ %18**
+**Genel ilerleme: ≈ %19**
 
 ## Doğal dil görev planlama — %50 (ağırlık %8)
 
@@ -77,12 +77,12 @@ Bu dosya `python tools/status.py` ile üretilir; maddeleri `tools/status.py` iç
 | ⬜ | Çatlak segmentasyon modeli |  |
 | ⬜ | Çatlakları 3B modele işleme |  |
 
-## Dashboard + veri — %8 (ağırlık %6)
+## Dashboard + veri — %33 (ağırlık %6)
 
 | | Madde | Not |
 |---|---|---|
-| 🟡 | Leaflet yol katmanı sayfası | yazıldı, tarayıcıda hiç açılıp denenmedi |
-| ⬜ | PostGIS veri tabanı |  |
+| ✅ | Leaflet yol katmanı sayfası | headless Chromium testi geçti; örnek veriyle, yerel Leaflet; OSM fayansı internet ister |
+| ✅ | PostGIS veri tabanı (şema, yol/tespit kaydı, mekânsal sorgu) | gerçek PostgreSQL 16 + PostGIS 3.4 ile 2 test; canlı akışa bağlı değil |
 | ⬜ | Canlı konum / tespit akışı |  |
 | ⬜ | 3B model görüntüleyici (Cesium) |  |
 | ⬜ | Görev durumu paneli |  |
@@ -118,7 +118,7 @@ Bu dosya `python tools/status.py` ile üretilir; maddeleri `tools/status.py` iç
 
 | | Madde | Not |
 |---|---|---|
-| ✅ | Birim testleri | 34 test |
+| ✅ | Birim testleri | 39 test (PostGIS ve Chromium testleri dahil) |
 | ⬜ | CI (otomatik test çalıştırma) |  |
 | ⬜ | Metrik ölçümleri (rapor Çizelge 3.4 ve 3.9) |  |
 | ⬜ | Kademeli saha testleri |  |
