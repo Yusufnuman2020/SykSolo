@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>SkyMind Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>html,body,#map{height:100%;margin:0}#legend{position:absolute;z-index:1000;right:10px;bottom:24px;background:#fff;padding:8px 10px;border-radius:6px;font:13px sans-serif;box-shadow:0 1px 4px #0005}
+#legend i{display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle}</style></head>
+<body><div id="map"></div>
+<div id="legend"><b>Yol kalitesi</b><br><i style="background:#2e7d32"></i>iyi<br><i style="background:#f9a825"></i>orta<br>
+<i style="background:#ef6c00"></i>onarim onerilir<br><i style="background:#c62828"></i>acil onarim</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Kullanim: bu klasorde `python -m http.server`, sonra tarayicida http://localhost:8000/?data=roads.geojson
+const map = L.map('map').setView([39.9, 32.85], 17);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap'}).addTo(map);
+const src = new URLSearchParams(location.search).get('data') || 'roads.geojson';
+fetch(src).then(r => r.json()).then(gj => {
+  const layer = L.geoJSON(gj, {
+    style: f => ({color: f.properties.color, weight: 6, opacity: .9}),
+    onEachFeature: (f, l) => l.bindPopup(`Kesim ${f.properties.segment}<br>Skor: ${f.properties.score}<br>Sinif: ${f.properties.class}<br>Hasar: ${f.properties.damage_count}`)
+  }).addTo(map);
+  map.fitBounds(layer.getBounds());
+}).catch(e => alert('Veri yuklenemedi: ' + e));
+</script></body></html>
