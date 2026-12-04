@@ -1,0 +1,12 @@
+[project]
+name = "skymind"
+version = "0.1.0"
+description = "SkyMind Solo/Swarm: dogal dil ile gorev planlayan, yer istasyonu merkezli IHA yazilimi"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2", "shapely>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
