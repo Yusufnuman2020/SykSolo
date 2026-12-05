@@ -22,10 +22,11 @@ PACKAGES = [
     ("Rota ve uçuş yürütme", 10, [
         ("Biçerdöver rota + süre tahmini", "done", "kamera parametreleri varsayım"),
         ("QGC .plan / MAVLink görev çıktısı", "partial", "QGC'de açılıp denenmedi"),
-        ("MAVSDK ile görevi uçuş kontrolcüsüne/SITL'e yükleme", "partial", "kod var, hiç çalıştırılmadı"),
-        ("SITL + Gazebo ortamı kurulumu", "todo", "rehber var: docs/SITL.md"),
-        ("SITL'de failsafe / RTL / geofence doğrulaması", "todo", ""),
-        ("Planlanan / gerçekleşen rota sapması ölçümü", "todo", ""),
+        ("MAVSDK ile görevi uçuş kontrolcüsüne/SITL'e yükleme", "done", "SITL'de uçtan uca (komut→plan→kural→yükleme→uçuş→RTL); gerçek donanımda denenmedi"),
+        ("ArduPilot SITL kurulumu (Copter-4.5.7)", "done", "derlendi ve çalıştırıldı: docs/SITL.md"),
+        ("Gazebo görsel simülasyon ortamı", "todo", "kurulmadı"),
+        ("SITL'de failsafe / RTL / geofence doğrulaması", "partial", "yalnızca görev sonu RTL doğrulandı; bağlantı kaybı ve geofence ihlali denenmedi"),
+        ("Planlanan / gerçekleşen rota sapması ölçümü", "partial", "tek küçük görev (6 wp, 122 m), rüzgârsız SITL: maks 1,5 m, ort. 0,13 m"),
         ("Duraklat / iptal / acil komut akışı", "todo", ""),
     ]),
     ("Piksel → GPS ve işaretle-incele", 7, [

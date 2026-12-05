@@ -7,6 +7,7 @@ dependencies = ["pydantic>=2", "shapely>=2"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
+sim = ["mavsdk-grpc", "psycopg2-binary", "playwright"]  # 'mavsdk' paketi 4.x'te yerel baglamaya donustu; gRPC surumu 'mavsdk-grpc'
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

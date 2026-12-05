@@ -19,17 +19,17 @@ Ankara Üniversitesi Mühendislik Fakültesi · Yazılım Mühendisliği · Biti
 <!-- STATUS:START -->
 ## ⚠️ Gerçek durum (erken aşama)
 
-**Genel ilerleme: ≈ %19** (ağırlıklı tahmin). **Gerçek ortamda doğrulanmış (Ollama / SITL / gerçek veri / donanım) madde sayısı: 0.**
+**Genel ilerleme: ≈ %22** (ağırlıklı tahmin). **Gerçek ortamda doğrulanmış (Ollama / SITL / gerçek veri / donanım) madde sayısı: 0.**
 
 Bu depoda şu an **yalnızca PC'de çalışan, birim testli yazılım çekirdeği** var. Uçuş yok, model eğitimi yok, donanım entegrasyonu yok.
 Tablo bilerek temkinlidir: ✅ yalnızca *tamamlanıp doğrulanmış* işleri gösterir; bunlar da saf yazılım mantığı olup birim testle doğrulanmıştır (gerçek uçuş/donanım/model değil).
 
-✅ tamamlandı: **11** · 🟡 yazıldı ama gerçek ortamda doğrulanmadı: **8** · ⬜ yapılmadı: **53** (toplam 72 madde)
+✅ tamamlandı: **13** · 🟡 yazıldı ama gerçek ortamda doğrulanmadı: **9** · ⬜ yapılmadı: **51** (toplam 73 madde)
 
 | İş paketi | Ağırlık | İlerleme | |
 |---|---:|---:|---|
 | Doğal dil görev planlama | %8 | %50 | `█████░░░░░` |
-| Rota ve uçuş yürütme | %10 | %29 | `███░░░░░░░` |
+| Rota ve uçuş yürütme | %10 | %56 | `██████░░░░` |
 | Piksel → GPS ve işaretle-incele | %7 | %17 | `██░░░░░░░░` |
 | Canlı tespit + tekilleştirme | %10 | %12 | `█░░░░░░░░░` |
 | Otonom yol kalitesi kontrolü | %14 | %22 | `██░░░░░░░░` |
