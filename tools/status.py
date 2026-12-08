@@ -94,7 +94,7 @@ PACKAGES = [
         ("Sürü metrikleri (1 vs 3 İHA kapsama süresi)", "todo", ""),
     ]),
     ("Test ve doğrulama", 7, [
-        ("Birim testleri", "done", "39 test (PostGIS ve Chromium testleri dahil)"),
+        ("Birim testleri", "done", "45 test (4'ü PostGIS/Chromium/SITL ortamı ister)"),
         ("CI (otomatik test çalıştırma)", "todo", ""),
         ("Metrik ölçümleri (rapor Çizelge 3.4 ve 3.9)", "todo", ""),
         ("Kademeli saha testleri", "todo", ""),
@@ -138,10 +138,13 @@ def summary_block() -> str:
     L = [
         "## ⚠️ Gerçek durum (erken aşama)",
         "",
-        f"**Genel ilerleme: ≈ %{overall():.0f}** (ağırlıklı tahmin). **Gerçek ortamda doğrulanmış (Ollama / SITL / gerçek veri / donanım) madde sayısı: 0.**",
+        f"**Genel ilerleme: ≈ %{overall():.0f}** (ağırlıklı tahmin). **Gerçek donanımda, gerçek LLM ile veya eğitilmiş modelle doğrulanmış madde sayısı: 0.**",
         "",
-        "Bu depoda şu an **yalnızca PC'de çalışan, birim testli yazılım çekirdeği** var. Uçuş yok, model eğitimi yok, donanım entegrasyonu yok.",
-        "Tablo bilerek temkinlidir: ✅ yalnızca *tamamlanıp doğrulanmış* işleri gösterir; bunlar da saf yazılım mantığı olup birim testle doğrulanmıştır (gerçek uçuş/donanım/model değil).",
+        "Depoda şu an: PC'de çalışan, birim testli yazılım çekirdeği; **ArduPilot SITL'de uçtan uca uçuşu doğrulanmış** görev hattı "
+        "(komut → plan → kural → MAVSDK → uçuş → RTL, geofence / bağlantı kaybı / düşük batarya emniyetleri); gerçek PostGIS ve gerçek tarayıcı testleri. "
+        "**Yok:** gerçek uçuş, gerçek LLM (Ollama) denemesi, model eğitimi, donanım entegrasyonu.",
+        "",
+        "✅ yalnızca *tamamlanıp doğrulanmış* işleri gösterir; doğrulama birim testle veya **simülasyonda (SITL)** yapılmıştır, gerçek uçuşta değil.",
         "",
         f"✅ tamamlandı: **{c['done']}** · 🟡 yazıldı ama gerçek ortamda doğrulanmadı: **{c['partial']}** · ⬜ yapılmadı: **{c['todo']}** (toplam {tot} madde)",
         "",

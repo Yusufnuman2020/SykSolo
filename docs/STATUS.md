@@ -119,7 +119,7 @@ Bu dosya `python tools/status.py` ile üretilir; maddeleri `tools/status.py` iç
 
 | | Madde | Not |
 |---|---|---|
-| ✅ | Birim testleri | 39 test (PostGIS ve Chromium testleri dahil) |
+| ✅ | Birim testleri | 45 test (4'ü PostGIS/Chromium/SITL ortamı ister) |
 | ⬜ | CI (otomatik test çalıştırma) |  |
 | ⬜ | Metrik ölçümleri (rapor Çizelge 3.4 ve 3.9) |  |
 | ⬜ | Kademeli saha testleri |  |

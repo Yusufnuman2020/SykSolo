@@ -19,10 +19,11 @@ Ankara Üniversitesi Mühendislik Fakültesi · Yazılım Mühendisliği · Biti
 <!-- STATUS:START -->
 ## ⚠️ Gerçek durum (erken aşama)
 
-**Genel ilerleme: ≈ %23** (ağırlıklı tahmin). **Gerçek ortamda doğrulanmış (Ollama / SITL / gerçek veri / donanım) madde sayısı: 0.**
+**Genel ilerleme: ≈ %23** (ağırlıklı tahmin). **Gerçek donanımda, gerçek LLM ile veya eğitilmiş modelle doğrulanmış madde sayısı: 0.**
 
-Bu depoda şu an **yalnızca PC'de çalışan, birim testli yazılım çekirdeği** var. Uçuş yok, model eğitimi yok, donanım entegrasyonu yok.
-Tablo bilerek temkinlidir: ✅ yalnızca *tamamlanıp doğrulanmış* işleri gösterir; bunlar da saf yazılım mantığı olup birim testle doğrulanmıştır (gerçek uçuş/donanım/model değil).
+Depoda şu an: PC'de çalışan, birim testli yazılım çekirdeği; **ArduPilot SITL'de uçtan uca uçuşu doğrulanmış** görev hattı (komut → plan → kural → MAVSDK → uçuş → RTL, geofence / bağlantı kaybı / düşük batarya emniyetleri); gerçek PostGIS ve gerçek tarayıcı testleri. **Yok:** gerçek uçuş, gerçek LLM (Ollama) denemesi, model eğitimi, donanım entegrasyonu.
+
+✅ yalnızca *tamamlanıp doğrulanmış* işleri gösterir; doğrulama birim testle veya **simülasyonda (SITL)** yapılmıştır, gerçek uçuşta değil.
 
 ✅ tamamlandı: **14** · 🟡 yazıldı ama gerçek ortamda doğrulanmadı: **8** · ⬜ yapılmadı: **51** (toplam 73 madde)
 
