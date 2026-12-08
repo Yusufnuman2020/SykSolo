@@ -5,7 +5,7 @@ Bu dosya `python tools/status.py` ile üretilir; maddeleri `tools/status.py` iç
 **Puanlama:** ✅ tamamlandı ve doğrulandı = 1 · 🟡 kod yazıldı, gerçek ortamda doğrulanmadı = 0,5 · ⬜ yapılmadı = 0.
 *Doğrulandı* = ilgili gerçek ortamda çalıştırıldı (Ollama, SITL, gerçek veri seti, donanım) veya saf matematik/mantık modüllerinde birim testle doğrulandı.
 
-**Genel ilerleme: ≈ %22**
+**Genel ilerleme: ≈ %23**
 
 ## Doğal dil görev planlama — %50 (ağırlık %8)
 
@@ -17,7 +17,7 @@ Bu dosya `python tools/status.py` ile üretilir; maddeleri `tools/status.py` iç
 | ⬜ | Türkçe değerlendirme seti + metrikler (doğru plan, tehlikeli komut yakalama) |  |
 | ⬜ | Operatör onayı + simülasyon önizleme |  |
 
-## Rota ve uçuş yürütme — %56 (ağırlık %10)
+## Rota ve uçuş yürütme — %62 (ağırlık %10)
 
 | | Madde | Not |
 |---|---|---|
@@ -26,7 +26,7 @@ Bu dosya `python tools/status.py` ile üretilir; maddeleri `tools/status.py` iç
 | ✅ | MAVSDK ile görevi uçuş kontrolcüsüne/SITL'e yükleme | SITL'de uçtan uca (komut→plan→kural→yükleme→uçuş→RTL); gerçek donanımda denenmedi |
 | ✅ | ArduPilot SITL kurulumu (Copter-4.5.7) | derlendi ve çalıştırıldı: docs/SITL.md |
 | ⬜ | Gazebo görsel simülasyon ortamı | kurulmadı |
-| 🟡 | SITL'de failsafe / RTL / geofence doğrulaması | yalnızca görev sonu RTL doğrulandı; bağlantı kaybı ve geofence ihlali denenmedi |
+| ✅ | SITL'de failsafe / RTL / geofence doğrulaması | geofence, bağlantı kaybı, düşük batarya, görev sonu RTL; tek koşu, SITL; gerçek donanımda denenmedi |
 | 🟡 | Planlanan / gerçekleşen rota sapması ölçümü | tek küçük görev (6 wp, 122 m), rüzgârsız SITL: maks 1,5 m, ort. 0,13 m |
 | ⬜ | Duraklat / iptal / acil komut akışı |  |
 

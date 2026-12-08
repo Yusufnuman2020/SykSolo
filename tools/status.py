@@ -25,7 +25,7 @@ PACKAGES = [
         ("MAVSDK ile görevi uçuş kontrolcüsüne/SITL'e yükleme", "done", "SITL'de uçtan uca (komut→plan→kural→yükleme→uçuş→RTL); gerçek donanımda denenmedi"),
         ("ArduPilot SITL kurulumu (Copter-4.5.7)", "done", "derlendi ve çalıştırıldı: docs/SITL.md"),
         ("Gazebo görsel simülasyon ortamı", "todo", "kurulmadı"),
-        ("SITL'de failsafe / RTL / geofence doğrulaması", "partial", "yalnızca görev sonu RTL doğrulandı; bağlantı kaybı ve geofence ihlali denenmedi"),
+        ("SITL'de failsafe / RTL / geofence doğrulaması", "done", "geofence, bağlantı kaybı, düşük batarya, görev sonu RTL; tek koşu, SITL; gerçek donanımda denenmedi"),
         ("Planlanan / gerçekleşen rota sapması ölçümü", "partial", "tek küçük görev (6 wp, 122 m), rüzgârsız SITL: maks 1,5 m, ort. 0,13 m"),
         ("Duraklat / iptal / acil komut akışı", "todo", ""),
     ]),

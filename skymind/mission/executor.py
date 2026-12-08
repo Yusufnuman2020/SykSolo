@@ -26,8 +26,14 @@ def _items(waypoints, alt_m, speed_mps, trigger_distance_m):
             for lat, lon in waypoints]
 
 
-async def connect(system_address: str = "udp://:14540", timeout_s: float = 60.0):
-    drone = _mav()[0].System()
+async def connect(system_address: str = "udp://:14540", timeout_s: float = 60.0, grpc_port: int | None = None,
+                  sysid: int = 255):
+    """sysid=255: ArduPilot yalniz SYSID_MYGCS (varsayilan 255) kimligindeki heartbeat'i yer istasyonu sayar; MAVSDK'nin
+    varsayilani 245'te 'yer baglantisi kaybi' failsafe'i hic tetiklenmez (SITL'de gozlendi). Gercek FC'de de gecerlidir."""
+    kw = {"sysid": sysid}
+    if grpc_port:
+        kw["port"] = grpc_port
+    drone = _mav()[0].System(**kw)
     await drone.connect(system_address=system_address)
 
     async def wait():
