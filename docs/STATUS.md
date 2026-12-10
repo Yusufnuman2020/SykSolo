@@ -5,7 +5,7 @@ Bu dosya `python tools/status.py` ile üretilir; maddeleri `tools/status.py` iç
 **Puanlama:** ✅ tamamlandı ve doğrulandı = 1 · 🟡 kod yazıldı, gerçek ortamda doğrulanmadı = 0,5 · ⬜ yapılmadı = 0.
 *Doğrulandı* = ilgili gerçek ortamda çalıştırıldı (Ollama, SITL, gerçek veri seti, donanım) veya saf matematik/mantık modüllerinde birim testle doğrulandı.
 
-**Genel ilerleme: ≈ %23**
+**Genel ilerleme: ≈ %25**
 
 ## Doğal dil görev planlama — %50 (ağırlık %8)
 
@@ -102,24 +102,25 @@ Bu dosya `python tools/status.py` ile üretilir; maddeleri `tools/status.py` iç
 | ⬜ | Termal kamera (Lepton) entegrasyonu |  |
 | ⬜ | FPV zinciri (goggles, yakalama kartı) |  |
 
-## Sürü (yalnızca Proje B) — %25 (ağırlık %8)
+## Sürü (yalnızca Proje B) — %50 (ağırlık %8)
 
 | | Madde | Not |
 |---|---|---|
 | ✅ | Alan bölme (eşit alanlı şeritler) | birim testli |
+| ✅ | Sürü kapsama planlayıcı (şerit + irtifa katmanı) | birim testli; tahmini süreler, uçuşta ölçülmedi |
 | 🟡 | Kesim dağıtımı + batarya bütçesi | basit sezgisel; yalnızca oyuncak örnekler |
 | 🟡 | Arıza / batarya sonrası yeniden atama | basit sezgisel; yalnızca oyuncak örnekler |
-| ⬜ | ORCA çarpışma önleme |  |
+| ✅ | ORCA çarpışma önleme | birim testli + 2 SITL İHA'sıyla kafa kafaya (0,06 m → 8,0 m); simetrik ≥4 ajanda kilitlenir: docs/SWARM.md |
 | ⬜ | 3 İHA ile SITL |  |
 | ⬜ | Bağlantı kaybı davranış doğrulaması |  |
 | ⬜ | Adaptif yeniden planlama (bonus) |  |
-| ⬜ | Sürü metrikleri (1 vs 3 İHA kapsama süresi) |  |
+| 🟡 | Sürü metrikleri (1 vs 3 İHA kapsama süresi) | planlayıcı tahmini: 3 İHA ile ×2,55 (638→251 s); SITL/uçuşta ölçülmedi |
 
 ## Test ve doğrulama — %20 (ağırlık %7)
 
 | | Madde | Not |
 |---|---|---|
-| ✅ | Birim testleri | 45 test (4'ü PostGIS/Chromium/SITL ortamı ister) |
+| ✅ | Birim testleri | çoğu ortam gerektirmez; PostGIS/Chromium/SITL testleri ilgili ortamla |
 | ⬜ | CI (otomatik test çalıştırma) |  |
 | ⬜ | Metrik ölçümleri (rapor Çizelge 3.4 ve 3.9) |  |
 | ⬜ | Kademeli saha testleri |  |

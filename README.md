@@ -19,13 +19,13 @@ Ankara Üniversitesi Mühendislik Fakültesi · Yazılım Mühendisliği · Biti
 <!-- STATUS:START -->
 ## ⚠️ Gerçek durum (erken aşama)
 
-**Genel ilerleme: ≈ %23** (ağırlıklı tahmin). **Gerçek donanımda, gerçek LLM ile veya eğitilmiş modelle doğrulanmış madde sayısı: 0.**
+**Genel ilerleme: ≈ %25** (ağırlıklı tahmin). **Gerçek donanımda, gerçek LLM ile veya eğitilmiş modelle doğrulanmış madde sayısı: 0.**
 
 Depoda şu an: PC'de çalışan, birim testli yazılım çekirdeği; **ArduPilot SITL'de uçtan uca uçuşu doğrulanmış** görev hattı (komut → plan → kural → MAVSDK → uçuş → RTL, geofence / bağlantı kaybı / düşük batarya emniyetleri); gerçek PostGIS ve gerçek tarayıcı testleri. **Yok:** gerçek uçuş, gerçek LLM (Ollama) denemesi, model eğitimi, donanım entegrasyonu.
 
 ✅ yalnızca *tamamlanıp doğrulanmış* işleri gösterir; doğrulama birim testle veya **simülasyonda (SITL)** yapılmıştır, gerçek uçuşta değil.
 
-✅ tamamlandı: **14** · 🟡 yazıldı ama gerçek ortamda doğrulanmadı: **8** · ⬜ yapılmadı: **51** (toplam 73 madde)
+✅ tamamlandı: **16** · 🟡 yazıldı ama gerçek ortamda doğrulanmadı: **9** · ⬜ yapılmadı: **49** (toplam 74 madde)
 
 | İş paketi | Ağırlık | İlerleme | |
 |---|---:|---:|---|
@@ -37,7 +37,7 @@ Depoda şu an: PC'de çalışan, birim testli yazılım çekirdeği; **ArduPilot
 | 3B harita + yapı denetimi | %10 | %0 | `░░░░░░░░░░` |
 | Dashboard + veri | %6 | %33 | `███░░░░░░░` |
 | Donanım entegrasyonu | %15 | %0 | `░░░░░░░░░░` |
-| Sürü (yalnızca Proje B) | %8 | %25 | `██░░░░░░░░` |
+| Sürü (yalnızca Proje B) | %8 | %50 | `█████░░░░░` |
 | Test ve doğrulama | %7 | %20 | `██░░░░░░░░` |
 | Rapor (ekip tarafından yazılıyor) | %5 | %30 | `███░░░░░░░` |
 
